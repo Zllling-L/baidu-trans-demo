@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<meta charset="UTF-8">
+<body>
+    <h2>开发人：郑泽琳  学号：423830229</h2>
+    <h3>百度AI在线中英翻译工具</h3>
+    输入中文：<input type="text" id="inputTxt">
+    <button onclick="test()">点我翻译</button>
+    <p id="result"></p>
+    <script>
+        async function test() {
+            let text = document.getElementById("inputTxt").value;
+            document.getElementById("result").innerText = "正在请求接口...";
+            let response = await fetch("/api/trans", {
+                method: "POST",
+                headers: {"Content-Type":"application/json"},
+                body: JSON.stringify({text:text})
+            });
+            let data = await response.json();
+            document.getElementById("result").innerText = "翻译结果："+data.res;
+        }
+    </script>
+</body>
+</html>
